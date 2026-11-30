@@ -21,9 +21,10 @@ use super::xasync::{E_INVALIDARG, E_NOTIMPL};
 use super::xgameruntime::{HRESULT, S_OK};
 use crate::{HleExport, HleModule};
 
+mod hid;
+
 #[cfg(windows)]
 pub(super) mod mouse;
-mod hid;
 
 /// The documented errors.
 pub(crate) const DEVICE_DISCONNECTED: HRESULT = 0x838A_0001_u32 as i32;
