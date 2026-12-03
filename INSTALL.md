@@ -51,6 +51,22 @@ cd Valhalla-xmem
 Everything that is built or derived goes to `../valhalla-xmem-home` (next to the repository, never inside it).
 To put it elsewhere, set `VALHALLA_HOME=/some/path` for every command below.
 
+### NixOS
+
+The flake provides the build tools and launcher dependencies on x86-64 Linux:
+
+```sh
+nix develop
+bash valhalla/build.sh drivers
+bash valhalla/build.sh
+```
+
+The shell uses Proton 11.0 from the default Steam library if installed. Set `PROTON_DIR`,
+or `WINE_BIN` and `WINESERVER_BIN`, for another installation. On NixOS, run the Wine
+commands through `steam-run`, for example `steam-run bash valhalla/play.sh`. Set
+`GAME_EXE` if your dump's executable is not named `game.exe`. The DLLs and game path in
+steps 5 and 6 are still required. The flake is a development shell, not a packaged game.
+
 ## 4. Build
 
 ```sh
